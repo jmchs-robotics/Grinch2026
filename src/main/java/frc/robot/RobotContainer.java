@@ -16,8 +16,9 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.Constants.WheelConstants;
 import frc.robot.commands.DriveCommands;
-import frc.robot.commands.ExtakeCommand;
+import frc.robot.commands.SpinWheels;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.GyroIO;
@@ -25,7 +26,7 @@ import frc.robot.subsystems.drive.GyroIONavX ;
 import frc.robot.subsystems.drive.ModuleIO;
 import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOTalonFX;
-import frc.robot.subsystems.extake.Extake;
+import frc.robot.subsystems.wheels.Wheels;
 
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -38,7 +39,7 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 public class RobotContainer {
   // Subsystems
   private final Drive drive;        
-  private final Extake extake;
+  private final Wheels extake;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -49,7 +50,7 @@ public class RobotContainer {
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
 
-    extake = new Extake();
+    extake = new Wheels();
 
     switch (Constants.currentMode) {
       case REAL:
@@ -158,11 +159,12 @@ public class RobotContainer {
     controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
 
     // Extake when Y pressed
-    controller.y().whileTrue(new ExtakeCommand(extake));
+    controller.a().whileTrue(new SpinWheels(extake, WheelConstants.intakeSpeed));
+    controller.b().whileTrue(new SpinWheels(extake, WheelConstants.extakeSpeed));
 
     // Reset gyro to 0° when B button is pressed
     controller
-        .b()
+        .start()
         .onTrue(
             Commands.runOnce(
                     () ->

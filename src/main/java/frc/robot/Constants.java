@@ -18,6 +18,8 @@ public final class Constants {
   public static final Mode simMode = Mode.SIM;
   public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
+  public static final boolean tuningMode = false;
+
   public static enum Mode {
     /** Running on a real robot. */
     REAL,
@@ -29,9 +31,12 @@ public final class Constants {
     REPLAY
   }
 
-  public static final class extakeConstants {
+  public static final class WheelConstants {
 
-    public static final int extakeID = 13;
+    public static final int wheelID = 13;
+
+    public static final double extakeSpeed = 0.3;
+    public static final double intakeSpeed = -0.3;
 
   }
 }
