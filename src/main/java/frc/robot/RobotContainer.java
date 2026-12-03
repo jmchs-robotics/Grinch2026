@@ -43,6 +43,7 @@ public class RobotContainer {
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
+  private final CommandXboxController controller2 = new CommandXboxController(1);
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
@@ -146,8 +147,7 @@ public class RobotContainer {
             () -> -controller.getRightX()));
 
     // Lock to 0° when A button is held
-    controller
-        .a()
+    controller.a()
         .whileTrue(
             DriveCommands.joystickDriveAtAngle(
                 drive,
@@ -156,11 +156,12 @@ public class RobotContainer {
                 () -> Rotation2d.kZero));
 
     // Switch to X pattern when X button is pressed
-    controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
+    //TODO if this causes isues. bellow just put it back in idk
+    //controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
 
     // Extake when Y pressed
-    controller.a().whileTrue(new SpinWheels(extake, WheelConstants.intakeSpeed));
-    controller.b().whileTrue(new SpinWheels(extake, WheelConstants.extakeSpeed));
+    controller2.a().whileTrue(new SpinWheels(extake, WheelConstants.intakeSpeed));
+    controller2.b().whileTrue(new SpinWheels(extake, WheelConstants.extakeSpeed));
 
     // Reset gyro to 0° when B button is pressed
     controller
