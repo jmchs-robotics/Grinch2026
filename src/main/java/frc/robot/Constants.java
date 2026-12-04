@@ -35,8 +35,8 @@ public final class Constants {
 
     public static final int wheelID = 13;
 
-    public static final double extakeSpeed = 0.3;
-    public static final double intakeSpeed = -0.3;
+    public static final double extakeSpeed = 0.15;
+    public static final double intakeSpeed = -0.15;
 
   }
 }

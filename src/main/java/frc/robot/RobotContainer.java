@@ -42,8 +42,8 @@ public class RobotContainer {
   private final Wheels extake;
 
   // Controller
-  private final CommandXboxController controller = new CommandXboxController(0);
-  private final CommandXboxController controller2 = new CommandXboxController(1);
+  private final CommandXboxController driveController = new CommandXboxController(0);
+  private final CommandXboxController operatController = new CommandXboxController(1);
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
@@ -142,17 +142,17 @@ public class RobotContainer {
     drive.setDefaultCommand(
         DriveCommands.joystickDrive(
             drive,
-            () -> -controller.getLeftY(),
-            () -> -controller.getLeftX(),
-            () -> -controller.getRightX()));
+            () -> -driveController.getLeftY(),
+            () -> -driveController.getLeftX(),
+            () -> -driveController.getRightX()));
 
     // Lock to 0° when A button is held
-    controller.a()
+    driveController.a()
         .whileTrue(
             DriveCommands.joystickDriveAtAngle(
                 drive,
-                () -> -controller.getLeftY(),
-                () -> -controller.getLeftX(),
+                () -> -driveController.getLeftY(),
+                () -> -driveController.getLeftX(),
                 () -> Rotation2d.kZero));
 
     // Switch to X pattern when X button is pressed
@@ -160,11 +160,11 @@ public class RobotContainer {
     //controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
 
     // Extake when Y pressed
-    controller2.a().whileTrue(new SpinWheels(extake, WheelConstants.intakeSpeed));
-    controller2.b().whileTrue(new SpinWheels(extake, WheelConstants.extakeSpeed));
+    operatController.a().whileTrue(new SpinWheels(extake, WheelConstants.intakeSpeed));
+    operatController.b().whileTrue(new SpinWheels(extake, WheelConstants.extakeSpeed));
 
     // Reset gyro to 0° when B button is pressed
-    controller
+    driveController
         .start()
         .onTrue(
             Commands.runOnce(
